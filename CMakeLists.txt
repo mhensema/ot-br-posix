@@ -53,6 +53,7 @@ set(OTBR_THREAD_IF_NAME "${OTBR_THREAD_IF_NAME_DEFAULT}" CACHE STRING "The Threa
 set(OTBR_MDNS "openthread" CACHE STRING "mDNS publisher provider")
 set(OTBR_SYSLOG_FACILITY_ID LOG_USER CACHE STRING "Syslog logging facility")
 set(OTBR_RADIO_URL "spinel+hdlc+uart:///dev/ttyACM0" CACHE STRING "The radio URL")
+set(OTBR_DAEMON_SOCKET_DIR "" CACHE STRING "Directory for the otbr-agent and ot-ctl CLI daemon sockets; empty uses the OpenThread default")
 
 set_property(CACHE OTBR_MDNS PROPERTY STRINGS "mDNSResponder" "openthread")
 
@@ -113,6 +114,14 @@ target_compile_definitions(otbr-config INTERFACE
     "OTBR_PACKAGE_VERSION=\"${OTBR_VERSION}\""
     "OTBR_SYSLOG_FACILITY_ID=${OTBR_SYSLOG_FACILITY_ID}"
 )
+
+set(_otbr_daemon_socket_dir "${OTBR_DAEMON_SOCKET_DIR}")
+string(REGEX REPLACE "/+$" "" _otbr_daemon_socket_dir "${_otbr_daemon_socket_dir}")
+if(_otbr_daemon_socket_dir)
+    target_compile_definitions(otbr-config INTERFACE
+        "OPENTHREAD_POSIX_CONFIG_DAEMON_SOCKET_BASENAME=\"${_otbr_daemon_socket_dir}/openthread-%s\""
+    )
+endif()
 
 if(OTBR_VENDOR_NAME)
     target_compile_definitions(otbr-config INTERFACE "OTBR_VENDOR_NAME=\"${OTBR_VENDOR_NAME}\"")
