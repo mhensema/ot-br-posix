@@ -62,7 +62,9 @@ as a native systemd unit when systemd is available.
 
 To run the agent as an unprivileged service user without granting it access to
 `/run` itself, build with `-DOTBR_DAEMON_SOCKET_DIR=/run/otbr` and give the unit
-a matching `RuntimeDirectory=otbr`.
+a matching `RuntimeDirectory=otbr`. The socket is created with the service's
+umask; to let members of the service group use `ot-ctl`, set `UMask=0007` and
+`RuntimeDirectoryMode=0750` on the unit and add those users to the group.
 
 For `otbr-agent` command-line options, Radio URLs, and service configuration examples, see [`src/agent/README.md`](src/agent/README.md).
 
