@@ -46,6 +46,20 @@ What differs on macOS:
 
 Border routing, SRP, mDNS service discovery, TREL and the web GUI work as on Linux.
 
+On Fedora and RPM-based derivatives, `./script/bootstrap` installs the nftables
+and protobuf-lite development packages. Select the in-process nftables backend
+explicitly; its build marker is not present before the first install:
+
+```sh
+INFRA_IF_NAME=enp1s0 OTBR_NFTABLES=1 \
+RADIO_URL='spinel+hdlc+uart:///dev/ttyUSB0?uart-baudrate=1000000' \
+./script/setup
+```
+
+Use the baud rate documented for your RCP. This setup avoids the legacy
+`/etc/init.d` services: `otbr-firewall` is skipped and `otbr-nat44` is installed
+as a native systemd unit when systemd is available.
+
 For `otbr-agent` command-line options, Radio URLs, and service configuration examples, see [`src/agent/README.md`](src/agent/README.md).
 
 # Contributing
