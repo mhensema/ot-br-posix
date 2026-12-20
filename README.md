@@ -60,6 +60,10 @@ Use the baud rate documented for your RCP. This setup avoids the legacy
 `/etc/init.d` services: `otbr-firewall` is skipped and `otbr-nat44` is installed
 as a native systemd unit when systemd is available.
 
+To run the agent as an unprivileged service user without granting it access to
+`/run` itself, build with `-DOTBR_DAEMON_SOCKET_DIR=/run/otbr` and give the unit
+a matching `RuntimeDirectory=otbr`.
+
 For `otbr-agent` command-line options, Radio URLs, and service configuration examples, see [`src/agent/README.md`](src/agent/README.md).
 
 # Contributing

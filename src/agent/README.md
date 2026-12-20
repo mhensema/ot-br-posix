@@ -39,6 +39,7 @@ Run `otbr-agent -h` to display the exact CLI options and Radio URL parameters en
 - **Linux**: `otbr-agent` automatically creates the TUN interface (default `wpan0`) through `/dev/net/tun` at startup and removes it when the daemon exits. You do not need to create `wpan0` beforehand. In RCP mode the TUN device is opened exclusively (`IFF_TUN_EXCL`), so the chosen name must not already exist. You can pick any valid Linux interface name (for example, `-I wpan1`).
 - **macOS**: `otbr-agent` uses a `utun` interface. Passing `-I utunN` (such as `-I utun100`, the default for the installed launchd service) requests that specific `utun` unit. Leaving `-I` at its default (`wpan0`) lets the kernel assign the lowest available `utun` interface. Other custom interface names are rejected on macOS.
 - **`ot-ctl` socket**: The Thread interface name also determines the Unix daemon socket name used by `ot-ctl`. When the active Thread interface name is not `wpan0` (including kernel-assigned `utunN` on macOS), pass `-I <ifname>` to `ot-ctl` as well (for example, `sudo ot-ctl -I wpan1 state` or `sudo ot-ctl -I utun100 state`).
+- **CLI socket directory**: The default socket basename is `/run/openthread-%s`. Build with `-DOTBR_DAEMON_SOCKET_DIR=<dir>` to place the `.sock` and `.lock` files in a dedicated directory, which an unprivileged service can own (for example through a systemd `RuntimeDirectory`). `otbr-agent` and `ot-ctl` must be built with the same value.
 
 ### Backbone Interface (`-B` / `--backbone-ifname`)
 
